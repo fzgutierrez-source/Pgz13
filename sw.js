@@ -1,4 +1,4 @@
-const C='pgz13-v3';
+const C='pgz13-v4';
 const ASSETS=['./','./index.html','./manifest.json','./icon192-1.png','./icon512-1.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('pgz13-v')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
